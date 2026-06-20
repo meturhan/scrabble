@@ -78,7 +78,7 @@ namespace MetSozlukl
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(308, 13);
             this.label2.TabIndex = 5;
-            this.label2.Text = "----------------------------------------------------------------------- M.Emre TU" +
+
                 "RHAN";
             // 
             // button1
@@ -115,7 +115,7 @@ namespace MetSozlukl
             this.Controls.Add(this.richTextBox1);
             this.Controls.Add(this.textBox1);
             this.Name = "Form1";
-            this.Text = "EN2TR SOZLUK By MeturhaN";
+
             this.Load += new System.EventHandler(this.Form1_Load);
             this.ResumeLayout(false);
             this.PerformLayout();

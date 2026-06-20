@@ -2,8 +2,6 @@ using System;
 using System.Windows.Forms;
 using System.IO;
 
-// M.Emre TURHAN
-
 namespace MetSozlukl
 {
     public partial class Form1 : Form
@@ -14,7 +12,7 @@ namespace MetSozlukl
             InitializeComponent();
             dosyayiYukle();            
         }
-        // class tanýmlama
+        // class tanï¿½mlama
         class harf
         {
             public char h;
@@ -31,24 +29,24 @@ namespace MetSozlukl
             }
         }
 
-        harf ILK; // kördüðümümüzün ilk elemanýný gösterecek olan pointer
+        harf ILK; // kï¿½rdï¿½ï¿½ï¿½mï¿½mï¿½zï¿½n ilk elemanï¿½nï¿½ gï¿½sterecek olan pointer
         string liste = "";
-        private void kelimeBul(string kelime) // textbox deðeri deðiþtiðinde tetiklenen fonksiyon
+        private void kelimeBul(string kelime) // textbox deï¿½eri deï¿½iï¿½tiï¿½inde tetiklenen fonksiyon
         {
             try // ne olur ne olmaz
             {
-                StreamReader sr = new StreamReader(Environment.CurrentDirectory.ToString() + "\\sozluk.txt"); // sözlük için kullanýlacak olan txt dosyasý
+                StreamReader sr = new StreamReader(Environment.CurrentDirectory.ToString() + "\\sozluk.txt"); // sï¿½zlï¿½k iï¿½in kullanï¿½lacak olan txt dosyasï¿½
                 
-                // ýsýnma hareketleri...
+                // ï¿½sï¿½nma hareketleri...
                 string oku = kelime;
                 oku = oku.ToLower();
                 string anlam;
                 int satirSay = ara(oku);
                 
 
-                if (satirSay != -1) // bulunamadýðýnda -1 döner eðer -1 gelirse else ye git
+                if (satirSay != -1) // bulunamadï¿½ï¿½ï¿½nda -1 dï¿½ner eï¿½er -1 gelirse else ye git
                 {
-                    // bulunan anlamý ekrana yazdýr..
+                    // bulunan anlamï¿½ ekrana yazdï¿½r..
                     while (satirSay > 1)
                     {
                         sr.ReadLine();
@@ -71,8 +69,8 @@ namespace MetSozlukl
                 }
                 /*else
                 {
-                    // bulunamadýysa acý haberi ver..
-                    textBox2.Text = oku + " Bulunamadý...";
+                    // bulunamadï¿½ysa acï¿½ haberi ver..
+                    textBox2.Text = oku + " Bulunamadï¿½...";
                     richTextBox1.Clear();
                     textBox2.Update();
                     richTextBox1.Update();
@@ -80,8 +78,8 @@ namespace MetSozlukl
             }
             catch
             {
-                // dosyayý bulamamýþýz
-                MessageBox.Show("Sözluk dosyasý bulunamadý !\nSözlük dosyasý programla ayný klasörde olmalýdýr. (sozluk.txt olarak)");
+                // dosyayï¿½ bulamamï¿½ï¿½ï¿½z
+                MessageBox.Show("Sï¿½zluk dosyasï¿½ bulunamadï¿½ !\nSï¿½zlï¿½k dosyasï¿½ programla aynï¿½ klasï¿½rde olmalï¿½dï¿½r. (sozluk.txt olarak)");
             }
             
 
@@ -89,51 +87,50 @@ namespace MetSozlukl
 
         }
 
-        public void dosyayiYukle() // açýlýþta yapýmýzý inþa edelim..
+        public void dosyayiYukle() // aï¿½ï¿½lï¿½ï¿½ta yapï¿½mï¿½zï¿½ inï¿½a edelim..
         {
             try 
             {
-                // dosya iþlemleri
-                StreamReader sr = new StreamReader(Environment.CurrentDirectory.ToString() + "\\sozluk.txt"); // sözlük için kullanýlacak olan txt dosyasý
-                string satir; // satýrlarý tutacaðýmýz string
+                // dosya iï¿½lemleri
+                StreamReader sr = new StreamReader(Environment.CurrentDirectory.ToString() + "\\sozluk.txt"); // sï¿½zlï¿½k iï¿½in kullanï¿½lacak olan txt dosyasï¿½
+                string satir; // satï¿½rlarï¿½ tutacaï¿½ï¿½mï¿½z string
                 int satirSay = 1;
-                textBox2.Text = "Yükleniyor...Lütfen Bekleyin...";
+                textBox2.Text = "Yï¿½kleniyor...Lï¿½tfen Bekleyin...";
 
-                // her satýrý teker teker ekle fonksiyonuna yollayalým..
-                while ((satir = sr.ReadLine()) != null) // son satýrda sr.readline() null deðeri döndürecek böylece döngüden çýkacak
+                // her satï¿½rï¿½ teker teker ekle fonksiyonuna yollayalï¿½m..
+                while ((satir = sr.ReadLine()) != null) // son satï¿½rda sr.readline() null deï¿½eri dï¿½ndï¿½recek bï¿½ylece dï¿½ngï¿½den ï¿½ï¿½kacak
                 {
                     // oku
-                    satir = satir.Substring(satir.IndexOf('$') + 1, satir.IndexOf(':') - satir.IndexOf('$') - 1); // sözlükten sadece adý çekebilmek için yapýlmýþ kýrpma iþlemi
+                    satir = satir.Substring(satir.IndexOf('$') + 1, satir.IndexOf(':') - satir.IndexOf('$') - 1); // sï¿½zlï¿½kten sadece adï¿½ ï¿½ekebilmek iï¿½in yapï¿½lmï¿½ï¿½ kï¿½rpma iï¿½lemi
                     ekle(satir, satirSay);
                     satirSay++;
                 }
-                textBox2.Text = "Yüklendi..."; // bingo
+                textBox2.Text = "Yï¿½klendi..."; // bingo
             }
             catch
             {
                 // kara haber
-                MessageBox.Show("Sözluk dosyasý bulunamadý !\nSözlük dosyasý programla ayný klasörde olmalýdýr.(sozluk.txt olarak)");                
+                MessageBox.Show("Sï¿½zluk dosyasï¿½ bulunamadï¿½ !\nSï¿½zlï¿½k dosyasï¿½ programla aynï¿½ klasï¿½rde olmalï¿½dï¿½r.(sozluk.txt olarak)");                
             }
             
         }
 
-
-        // sözlükteki kelimeleri sýrayla trie ye ekleyen fonksiyon
+        // sï¿½zlï¿½kteki kelimeleri sï¿½rayla trie ye ekleyen fonksiyon
         public void ekle(string s,int satirSay)
         {
             char[] c = s.ToCharArray(); // parametre olarak gelen string karakter dizisi olsun
             harf eklenen; // eklenen harfi tutacak olan tutankamon
-            harf tmp; // ayak iþlerine bakacak olan pointer getir-götür
+            harf tmp; // ayak iï¿½lerine bakacak olan pointer getir-gï¿½tï¿½r
 
-            if (ILK == null) //ilk elemaný ekleme koþulu
+            if (ILK == null) //ilk elemanï¿½ ekleme koï¿½ulu
             {
                 eklenen = new harf(c[0]);
-                ILK = eklenen; // ilk adresimizi de almýþ olduk hayýrlý uðurlu olsun
+                ILK = eklenen; // ilk adresimizi de almï¿½ï¿½ olduk hayï¿½rlï¿½ uï¿½urlu olsun
             }
 
-            int l = s.Length; // stringin uzunluðunu l deðiþkenine
-            int i = 0; // i deðiþkeni zorlu yol boyunca lokmalarýmýzý sayacak
-            tmp = ILK; // geçici herzaman ilkten baþlasýn
+            int l = s.Length; // stringin uzunluï¿½unu l deï¿½iï¿½kenine
+            int i = 0; // i deï¿½iï¿½keni zorlu yol boyunca lokmalarï¿½mï¿½zï¿½ sayacak
+            tmp = ILK; // geï¿½ici herzaman ilkten baï¿½lasï¿½n
 
             while (i < l)
             {
@@ -143,7 +140,7 @@ namespace MetSozlukl
                     tmp.yan = eklenen;
                     tmp = tmp.yan;
                 }
-                // i. seviyedeki yerini bulalým
+                // i. seviyedeki yerini bulalï¿½m
                 while ((tmp.yan != null) && (c[i] != tmp.h))
                 {
                     tmp = tmp.yan;
@@ -162,7 +159,7 @@ namespace MetSozlukl
                     while (i < l)
                     {
                         eklenen = new harf(c[i]); // yeni harfi ekle
-                        tmp.alt = eklenen; // ekleneni baðla
+                        tmp.alt = eklenen; // ekleneni baï¿½la
                         tmp = tmp.alt; // tmp yeni harfe odaklan
                         i++;
                     }
@@ -188,31 +185,31 @@ namespace MetSozlukl
                         
             while (i < l)
             {
-                if (tmp.h == c[i]) // eðer harf eþitse
+                if (tmp.h == c[i]) // eï¿½er harf eï¿½itse
                 {
-                    satirSay = tmp.goster; // indexi alalým
-                    if (tmp.alt != null) // aþaðýda eleman varsa
+                    satirSay = tmp.goster; // indexi alalï¿½m
+                    if (tmp.alt != null) // aï¿½aï¿½ï¿½da eleman varsa
                     {
-                        tmp = tmp.alt;   // aþaðý git                                         
+                        tmp = tmp.alt;   // aï¿½aï¿½ï¿½ git                                         
                     }
                     i++;
                                                
                 }
 
-                else // velev ki harf eþit deðil
+                else // velev ki harf eï¿½it deï¿½il
                 {
-                    if (tmp.yan != null) // yan boþsa
+                    if (tmp.yan != null) // yan boï¿½sa
                     {
                         tmp = tmp.yan; // yana kay
                     }
-                    else // yan boþ deðilse
+                    else // yan boï¿½ deï¿½ilse
                     {
                         satirSay = -1; // malum
-                        i++;    // bir sonraki karaktere geçelim
+                        i++;    // bir sonraki karaktere geï¿½elim
                     }
                 }
             }
-            return satirSay; // en son hangi satýrda olduðunu döndür muhterem kelimenin
+            return satirSay; // en son hangi satï¿½rda olduï¿½unu dï¿½ndï¿½r muhterem kelimenin
         }
 
         //------------------------------------------------------------------------------
@@ -224,7 +221,6 @@ namespace MetSozlukl
             char[] ch = kelime.ToCharArray();
             kombine(ch);
             liste = "";
-
 
         }
 
@@ -377,4 +373,3 @@ namespace MetSozlukl
     }
 }
 
-//M.Emre TURHAN
